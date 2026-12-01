@@ -63,8 +63,8 @@ export default function Home() {
                   alt=""
                   width={144}
                   height={72}
-                  sizes="(min-width: 48rem) 144px, 112px"
-                  className="mb-3 h-14 w-28 object-contain object-left md:row-span-2 md:mb-0 md:h-[4.5rem] md:w-36"
+                  sizes="144px"
+                  className="mb-3 h-16 w-36 object-contain object-left md:row-span-2 md:mb-0 md:h-[4.5rem]"
                 />
               )}
               <h3 className="display text-2xl">
