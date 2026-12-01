@@ -54,22 +54,23 @@ export default function Home() {
             <li
               key={entry.slug}
               className={entry.organization.logo
-                ? "grid grid-cols-[3rem_1fr] items-center gap-x-3 py-4 first:pt-0"
+                ? "grid gap-x-6 py-6 first:pt-0 md:grid-cols-[9rem_minmax(0,1fr)] md:items-start"
                 : "py-4 first:pt-0"}
             >
               {entry.organization.logo && (
                 <Image
                   src={entry.organization.logo}
                   alt=""
-                  width={48}
-                  height={48}
-                  className="size-12 object-contain"
+                  width={144}
+                  height={72}
+                  sizes="(min-width: 48rem) 144px, 112px"
+                  className="mb-3 h-14 w-28 object-contain object-left md:row-span-2 md:mb-0 md:h-[4.5rem] md:w-36"
                 />
               )}
               <h3 className="display text-2xl">
                 {entry.href ? <Link className="link" href={entry.href}>{entry.organization.name}</Link> : entry.organization.name}
               </h3>
-              <div className="col-span-full sm:col-span-1 sm:col-start-2">
+              <div className={entry.organization.logo ? "md:col-start-2" : undefined}>
                 <p className="mt-1 font-medium">{entry.position.text}{dates[entry.slug] && ` · ${dates[entry.slug]}`}</p>
                 <p className="mt-1 max-w-[65ch] text-muted">{entry.description}</p>
               </div>

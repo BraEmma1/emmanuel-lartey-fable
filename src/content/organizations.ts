@@ -9,7 +9,7 @@ export const organizations = {
   },
   "cyndex-limited": {
     name: "Cyndex Limited",
-    logo: "/images/organizations/cyndex-limited.png",
+    logo: "/images/organizations/cyndex-limited.webp",
   },
   "pacific-solutions-ghana": {
     name: "Pacific Solutions Ghana",
