@@ -30,6 +30,7 @@ import type { SkillId } from "./skills";
 /* ── Organizations ────────────────────────────────────────── */
 
 export type OrganizationRecord = {
+  logo?: string;
   name: string;
   /** What kind of organization it is, in a few words. Only when confirmed. */
   sector?: string;
