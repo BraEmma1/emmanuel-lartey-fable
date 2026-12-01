@@ -13,11 +13,11 @@ export const organizations = {
   },
   "pacific-solutions-ghana": {
     name: "Pacific Solutions Ghana",
-    logo: "/images/organizations/pacific-solutions-ghana.png",
+    logo: "/images/organizations/pacific-solutions-ghana.webp",
   },
   "fosuaa-herbal-center": {
     name: "Fosuaa Herbal Center",
-    logo: "/images/organizations/fosuaa-herbal-center.png",
+    logo: "/images/organizations/fosuaa-herbal-center.webp",
   },
 } satisfies Record<string, OrganizationRecord>;
 
