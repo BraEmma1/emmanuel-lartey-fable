@@ -1,22 +1,84 @@
-import { Approach } from "@/components/sections/Approach";
-import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/sections/Experience";
-import { Expertise } from "@/components/sections/Expertise";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Hero } from "@/components/sections/Hero";
-import { Leadership } from "@/components/sections/Leadership";
-import { SelectedWork } from "@/components/sections/SelectedWork";
+import { getExperiences, getFeaturedProjects } from "@/content/queries";
 
-// The header, main landmark and footer come from the root layout.
+const skills = [
+  ["IT operations and infrastructure", "Set up office networks, manage business email and troubleshoot outages."],
+  ["Business systems implementation", "Select and roll out systems that staff use in their daily work."],
+  ["Website and publishing operations", "Maintain WordPress sites and manage newsroom publishing and newsletter systems."],
+  ["Technical team leadership", "Coordinate creative and technical work, set priorities and review delivery."],
+];
+
+const dates: Partial<Record<ReturnType<typeof getExperiences>[number]["slug"], string>> = {
+  "the-vaultz-news": "Feb 2025 – present",
+  "cyndex-limited": "Feb 2025 – present",
+  "fosuaa-herbal-center": "Jan 2023 – present",
+};
+
+const outcomes: Record<ReturnType<typeof getFeaturedProjects>[number]["slug"], string> = {
+  "business-systems-digitalization": "Staff record sales in Odoo, and management can view totals directly.",
+  "digital-infrastructure-improvement": "The newsroom sends newsletters through its own Sendy and Amazon SES setup.",
+  "website-security-incident-response": "I removed malicious files, updated the server and checked related sites.",
+};
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="shell border-t border-ink/25 py-9 md:py-12">
+      <div className="grid gap-5 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <h2 id={`${id}-title`} className="display text-4xl md:text-5xl">{title}</h2>
+        <div>{children}</div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <Hero />
-      <Approach />
-      <SelectedWork />
-      <Experience />
-      <Leadership />
-      <Expertise />
-      <Contact />
+      <Section id="skills" title="Skills">
+        <dl className="grid gap-5 sm:grid-cols-2">
+          {skills.map(([name, detail]) => (
+            <div key={name}>
+              <dt className="display text-xl">{name}</dt>
+              <dd className="mt-1 text-muted">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+      <Section id="experience" title="Experience">
+        <ul className="divide-y divide-ink/20">
+          {getExperiences().map((entry) => (
+            <li key={entry.slug} className="py-4 first:pt-0">
+              <h3 className="display text-2xl">
+                {entry.href ? <Link className="link" href={entry.href}>{entry.organization.name}</Link> : entry.organization.name}
+              </h3>
+              <p className="mt-1 font-medium">{entry.position.text}{dates[entry.slug] && ` · ${dates[entry.slug]}`}</p>
+              <p className="mt-1 max-w-[65ch] text-muted">{entry.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section id="education" title="Education">
+        <ul className="space-y-4">
+          <li><h3 className="display text-xl">MSc Information Technology for Business</h3><p className="text-muted">University of Ghana · In progress</p></li>
+          <li><h3 className="display text-xl">BSc Chemistry Education</h3><p className="text-muted">University of Education, Winneba</p></li>
+        </ul>
+      </Section>
+      <Section id="work" title="Selected projects">
+        <ul className="divide-y divide-ink/20">
+          {getFeaturedProjects().map((project) => (
+            <li key={project.slug} className="py-4 first:pt-0">
+              <p className="meta text-muted">{project.organization.name}</p>
+              <h3 className="display mt-1 text-2xl">
+                {project.href ? <Link className="link" href={project.href}>{project.displayName}</Link> : project.displayName}
+              </h3>
+              <p className="mt-1 text-muted">{outcomes[project.slug]}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </>
   );
 }
