@@ -4,11 +4,21 @@ import type { OrganizationRecord } from "./types";
 export const organizations = {
   "the-vaultz-news": {
     name: "The Vaultz News",
+    logo: "/images/organizations/the-vaultz-news.png",
     sector: "News and digital publishing",
   },
-  "cyndex-limited": { name: "Cyndex Limited" },
-  "pacific-solutions-ghana": { name: "Pacific Solutions Ghana" },
-  "fosuaa-herbal-center": { name: "Fosuaa Herbal Center" },
+  "cyndex-limited": {
+    name: "Cyndex Limited",
+    logo: "/images/organizations/cyndex-limited.png",
+  },
+  "pacific-solutions-ghana": {
+    name: "Pacific Solutions Ghana",
+    logo: "/images/organizations/pacific-solutions-ghana.png",
+  },
+  "fosuaa-herbal-center": {
+    name: "Fosuaa Herbal Center",
+    logo: "/images/organizations/fosuaa-herbal-center.png",
+  },
 } satisfies Record<string, OrganizationRecord>;
 
 export type OrganizationId = keyof typeof organizations;

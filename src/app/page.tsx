@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Hero } from "@/components/sections/Hero";
@@ -50,12 +51,28 @@ export default function Home() {
       <Section id="experience" title="Experience">
         <ul className="divide-y divide-ink/20">
           {getExperiences().map((entry) => (
-            <li key={entry.slug} className="py-4 first:pt-0">
+            <li
+              key={entry.slug}
+              className={entry.organization.logo
+                ? "grid grid-cols-[3rem_1fr] items-center gap-x-3 py-4 first:pt-0"
+                : "py-4 first:pt-0"}
+            >
+              {entry.organization.logo && (
+                <Image
+                  src={entry.organization.logo}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="size-12 object-contain"
+                />
+              )}
               <h3 className="display text-2xl">
                 {entry.href ? <Link className="link" href={entry.href}>{entry.organization.name}</Link> : entry.organization.name}
               </h3>
-              <p className="mt-1 font-medium">{entry.position.text}{dates[entry.slug] && ` · ${dates[entry.slug]}`}</p>
-              <p className="mt-1 max-w-[65ch] text-muted">{entry.description}</p>
+              <div className="col-span-full sm:col-span-1 sm:col-start-2">
+                <p className="mt-1 font-medium">{entry.position.text}{dates[entry.slug] && ` · ${dates[entry.slug]}`}</p>
+                <p className="mt-1 max-w-[65ch] text-muted">{entry.description}</p>
+              </div>
             </li>
           ))}
         </ul>
