@@ -12,12 +12,18 @@ type Channel = {
   download?: boolean;
 };
 
-const { email, linkedin, cv } = site.contact;
+const { phone, email, linkedin, cv } = site.contact;
 
 // A channel only becomes a link once its real value is added to
 // `site.contact`. Until then it is plain text: nothing here is clickable
 // unless it leads somewhere genuine.
 const channels: Channel[] = [
+  {
+    label: "Phone",
+    value: phone,
+    href: `tel:${phone}`,
+    pending: "To be added",
+  },
   {
     label: "Email",
     value: email,
