@@ -79,10 +79,18 @@ export default function Home() {
           ))}
         </ul>
       </Section>
-      <Section id="education" title="Education">
+      <Section id="education" title="Education & Professional Development">
         <ul className="space-y-4">
           <li><h3 className="display text-xl">MSc Information Technology for Business</h3><p className="text-muted">University of Ghana · In progress</p></li>
           <li><h3 className="display text-xl">BSc Chemistry Education</h3><p className="text-muted">University of Education, Winneba</p></li>
+          <li>
+            <h3 className="display text-xl">Google Cybersecurity Professional Certificate</h3>
+            <p className="text-muted">Google / Coursera · January–March 2024</p>
+          </li>
+          <li>
+            <h3 className="display text-xl">GROW Web Development Programme</h3>
+            <p className="text-muted">Generation Ghana / MEST Africa · May–August 2024</p>
+          </li>
         </ul>
       </Section>
       <Section id="work" title="Selected projects">
