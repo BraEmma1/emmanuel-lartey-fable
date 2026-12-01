@@ -22,8 +22,7 @@ import {
  * The case study template. Everything on the page comes from one resolved
  * project record:
  *
- *   overview      headline, project, organization, category, contribution,
- *                 technologies, intro, the study at a glance
+ *   opening       headline, organization, role, technologies and summary
  *   chapters      the project's own `sections`, rendered block by block
  *   competencies  the project's competencies
  *   evidence      the project's evidence, when supplied
@@ -81,14 +80,12 @@ export function ProjectDetail({ project }: { project: ResolvedProject }) {
   }
 
   const candidates: (Omit<DetailFact, "value"> & { value?: string })[] = [
-    { label: "Project", value: project.displayName },
     {
       label: "Organization",
       value: project.organization.name,
       href: engagements[0]?.href,
     },
-    { label: "Category", value: project.category.name, secondary: true },
-    { label: "Contribution", value: project.contribution },
+    { label: "My role", value: project.contribution },
     {
       label: "Technologies",
       value: project.technologies?.join(", "),
@@ -114,7 +111,6 @@ export function ProjectDetail({ project }: { project: ResolvedProject }) {
       titleScale={project.headline ? "statement" : "name"}
       facts={facts}
       intro={project.intro ?? project.summary}
-      overview={project.overview}
       parts={parts}
     >
       <RecordNav
