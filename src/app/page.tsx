@@ -85,14 +85,26 @@ export default function Home() {
         </ul>
       </Section>
       <Section id="work" title="Selected projects">
-        <ul className="divide-y divide-ink/20">
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
           {getFeaturedProjects().map((project) => (
-            <li key={project.slug} className="py-4 first:pt-0">
-              <p className="meta text-muted">{project.organization.name}</p>
-              <h3 className="display mt-1 text-2xl">
-                {project.href ? <Link className="link" href={project.href}>{project.displayName}</Link> : project.displayName}
+            <li key={project.slug} className="relative">
+              <Image
+                src={`/images/projects/${project.slug}.webp`}
+                alt=""
+                width={720}
+                height={405}
+                sizes="(min-width: 80rem) 22vw, (min-width: 40rem) 45vw, 100vw"
+                className="aspect-video w-full object-cover"
+              />
+              <h3 className="display mt-3 text-2xl">
+                {project.href ? (
+                  <Link className="link after:absolute after:inset-0" href={project.href}>
+                    {project.displayName}
+                  </Link>
+                ) : project.displayName}
               </h3>
-              <p className="mt-1 text-muted">{outcomes[project.slug]}</p>
+              <p className="mt-2 text-muted">{outcomes[project.slug]}</p>
+              <p className="meta mt-3 text-muted">{project.organization.name}</p>
             </li>
           ))}
         </ul>
