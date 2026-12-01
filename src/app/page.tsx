@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { getExperiences, getFeaturedProjects } from "@/content/queries";
 
@@ -109,6 +110,7 @@ export default function Home() {
           ))}
         </ul>
       </Section>
+      <Contact />
     </>
   );
 }
