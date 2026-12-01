@@ -49,31 +49,12 @@ export function routeHref(id: RouteId, slug?: string): Href | null {
 
 /* ── Primary navigation ───────────────────────────────────── */
 
-type NavDefinition = {
-  label: string;
-  /** Id of the homepage section this item points to. */
-  section: string;
-  /** Dedicated page that takes over from the section once it is live. */
-  route?: RouteId;
-};
-
-const primary: NavDefinition[] = [
-  { label: "Approach", section: "approach" },
-  { label: "Work", section: "work", route: "projects" },
-  { label: "Experience", section: "experience", route: "experience" },
-  { label: "Leadership", section: "leadership" },
-  { label: "Expertise", section: "expertise" },
-  { label: "Contact", section: "contact", route: "contact" },
-];
-
 export type NavItem = { label: string; href: Href };
 
-/**
- * Each item links to its dedicated page when that page is live and to its
- * homepage section otherwise. Hrefs are absolute ("/#work") so the same
- * header and footer work from every page.
- */
-export const navItems: NavItem[] = primary.map(({ label, section, route }) => ({
-  label,
-  href: (route && routeHref(route)) ?? `/#${section}`,
-}));
+export const navItems: NavItem[] = [
+  { label: "Skills", href: "/#skills" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Education", href: "/#education" },
+  { label: "Projects", href: "/#work" },
+  { label: "Contact", href: "/#contact" },
+];
