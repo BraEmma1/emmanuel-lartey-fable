@@ -6,10 +6,30 @@ import { Hero } from "@/components/sections/Hero";
 import { getExperiences, getFeaturedProjects } from "@/content/queries";
 
 const skills = [
-  ["IT operations and infrastructure", "Set up office networks, manage business email and troubleshoot outages."],
-  ["Business systems implementation", "Select and roll out systems that staff use in their daily work."],
-  ["Website and publishing operations", "Maintain WordPress sites and manage newsroom publishing and newsletter systems."],
-  ["Technical team leadership", "Coordinate creative and technical work, set priorities and review delivery."],
+  [
+    "IT Operations & Infrastructure",
+    "Website and platform administration, hosting, business email, office networking and technical support.",
+  ],
+  [
+    "Web & Business Systems",
+    "WordPress and WooCommerce, website development, business systems implementation, e-commerce and process automation.",
+  ],
+  [
+    "Social Media & Digital Campaigns",
+    "Social media account and page setup, platform management, paid social advertising, campaign coordination and performance tracking.",
+  ],
+  [
+    "Analytics & Performance Reporting",
+    "GA4, Google Tag Manager, Looker Studio, conversion tracking and website performance reporting.",
+  ],
+  [
+    "Security & Reliability",
+    "Website security maintenance, incident response, vulnerability remediation, backups and account access management.",
+  ],
+  [
+    "Technology Leadership & Delivery",
+    "Team supervision, recruitment, workflow coordination, target setting, quality reviews and stakeholder communication.",
+  ],
 ];
 
 const dates: Partial<Record<ReturnType<typeof getExperiences>[number]["slug"], string>> = {
